@@ -62,6 +62,7 @@ const CourseDetail = () => {
               filtered.map((note: any) => (
                 <NoteCard
                   key={note._id}
+                  id={note._id}
                   title={note.title}
                   type={note.type}
                   fileUrl={note.file}

@@ -1,19 +1,26 @@
-import { ChevronRight, FileText } from 'lucide-react'
+import { ChevronRight, FileText, Trash2 } from 'lucide-react'
+import { useDeleteNote } from '../hooks/notes/useDeleteNote' // adjust path if needed
 
 interface NoteCardProps {
+  id: string
   title: string
   type: string
   fileUrl?: string
 }
 
-const NoteCard = ({ title, type, fileUrl }: NoteCardProps) => {
-
-  
+const NoteCard = ({ id, title, type, fileUrl }: NoteCardProps) => {
+  const { mutate: deleteNote, isPending } = useDeleteNote()
 
   const handleClick = () => {
     if (fileUrl) {
       window.open(fileUrl, '_blank')
     }
+  }
+
+  const handleDelete = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    if (!id) return
+    deleteNote(id)
   }
 
   return (
@@ -28,7 +35,17 @@ const NoteCard = ({ title, type, fileUrl }: NoteCardProps) => {
         <h3 className='font-semibold text-slate-800 text-sm'>{title}</h3>
         <p className='text-xs text-gray-400 mt-0.5'>{type}</p>
       </div>
-      <ChevronRight size={18} className='text-gray-400' />
+      <div className='flex items-center gap-2'>
+        <button
+          onClick={handleDelete}
+          disabled={isPending}
+          className='p-1.5 rounded-lg text-gray-300 hover:text-red-500 hover:bg-red-50 disabled:opacity-50 transition'
+          aria-label='Delete note'
+        >
+          <Trash2 size={16} />
+        </button>
+        <ChevronRight size={18} className='text-gray-400' />
+      </div>
     </div>
   )
 }

@@ -60,7 +60,7 @@ const ProfileModal = () => {
             value={institution}
             onChange={(e) => setInstitution(e.target.value)}
             placeholder='e.g. SZABIST'
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none transition'
           />
         </div>
 
@@ -71,7 +71,7 @@ const ProfileModal = () => {
             value={major}
             onChange={(e) => setMajor(e.target.value)}
             placeholder='e.g. Computer Science'
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none transition'
           />
         </div>
 
@@ -82,7 +82,7 @@ const ProfileModal = () => {
             value={semester}
             onChange={(e) => setSemester(e.target.value)}
             placeholder='e.g. 4th'
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none transition'
           />
         </div>
 

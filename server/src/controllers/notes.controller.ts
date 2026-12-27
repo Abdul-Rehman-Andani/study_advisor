@@ -24,8 +24,8 @@ export const createNote = asyncHandler(async (req: Request, res: Response, next:
     const result = await cloudinary.uploader.upload(req.file.path, {
       folder: "study_notes",
       resource_type: "raw",
-      type : "upload", // Handles PDF, DOCX, and Images
-      access_mode : "public",
+      type: "upload",
+      access_mode: "public",
     });
 
     // 3. Save to Database
@@ -46,31 +46,58 @@ export const createNote = asyncHandler(async (req: Request, res: Response, next:
       status: "success",
       data: newNote,
     });
-
   } catch (error) {
-    // Crucial: Delete the temp file if Cloudinary or DB fails
     if (req.file && fs.existsSync(req.file.path)) {
       fs.unlinkSync(req.file.path);
     }
-    // Re-throw to let asyncHandler catch it
     throw error;
   }
 });
 
 export const getNotes = asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
   const { userId } = getAuth(req);
-  const {id} = req.params;
+  const { id } = req.params;
 
   if (!userId) {
     return next(new AppError("Unauthorized", 401));
   }
 
-  const tasks = await Note.find({  courseId : id }).sort({createdAt : -1});
+  const notes = await Note.find({ courseId: id }).sort({ createdAt: -1 });
 
   res.status(200).json({
     success: true,
-    count: tasks.length,
-    data: tasks,
-    message: "Tasks fetched successfully",
+    count: notes.length,
+    data: notes,
+    message: "Notes fetched successfully",
+  });
+});
+
+export const deleteNote = asyncHandler(async (req: Request, res: Response, next: NextFunction) => {
+  const { userId } = getAuth(req);
+  const { id } = req.params;
+
+  if (!userId) {
+    return next(new AppError("Unauthorized", 401));
+  }
+
+  const note = await Note.findOne({ _id: id, clerkId: userId });
+
+  if (!note) {
+    return next(new AppError("Note not found or you do not have permission", 404));
+  }
+
+  // Delete from Cloudinary (matches resource_type: "raw" from createNote)
+  if (note.cloudinary_id) {
+    await cloudinary.uploader.destroy(note.cloudinary_id, {
+      resource_type: "raw",
+    });
+  }
+
+  await Note.deleteOne({ _id: id });
+
+  res.status(200).json({
+    success: true,
+    message: "Note deleted successfully",
+    data: null,
   });
 });

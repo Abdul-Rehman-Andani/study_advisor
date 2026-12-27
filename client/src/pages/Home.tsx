@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { BookOpen, CheckSquare } from 'lucide-react'
 import StatCard from '../components/StatCard'
 import TodaysSchedule from '../components/TodaysSchedule'
@@ -6,12 +7,15 @@ import { useTotalStats } from '../hooks/stats/useTotalStats'
 import { useCourses } from '../hooks/courses/useCourses'
 
 const Home = () => {
-  const { data: stats, isLoading: statsLoading }     = useTotalStats()
+  const { data: stats, isLoading: statsLoading }          = useTotalStats()
   const { data: courses = [], isLoading: coursesLoading } = useCourses()
+
+  useEffect(() => {
+    document.title = 'Dashboard | Study Advisor'
+  }, [])
 
   return (
     <div className='p-4 sm:p-8 flex flex-col gap-8 max-w-5xl mx-auto'>
-
       {/* Stat Cards */}
       <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
         <StatCard
@@ -46,7 +50,6 @@ const Home = () => {
           ))}
         </div>
       )}
-
     </div>
   )
 }

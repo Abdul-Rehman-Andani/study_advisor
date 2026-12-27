@@ -1,4 +1,4 @@
-import { BookOpen, Trash2 } from 'lucide-react'
+import { BookOpen, Pencil, Trash2 } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 interface CourseCardProps {
@@ -7,10 +7,11 @@ interface CourseCardProps {
   lessons: number
   updatedAt: string
   tag: string
+  onEdit?: () => void
   onDelete?: () => void
 }
 
-const CourseCard = ({ id, title, lessons, updatedAt, tag, onDelete }: CourseCardProps) => {
+const CourseCard = ({ id, title, lessons, updatedAt, tag, onEdit, onDelete }: CourseCardProps) => {
   const navigate = useNavigate()
 
   return (
@@ -32,15 +33,29 @@ const CourseCard = ({ id, title, lessons, updatedAt, tag, onDelete }: CourseCard
           <h3 className='font-semibold text-slate-800 text-sm mb-1'>{title}</h3>
           <p className='text-xs text-gray-400'>{lessons} Lessons · Updated {updatedAt}</p>
         </div>
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            onDelete?.()
-          }}
-          className='text-gray-300 hover:text-red-400 transition'
-        >
-          <Trash2 size={16} />
-        </button>
+
+        <div className='flex items-center gap-2'>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              onEdit?.()
+            }}
+            className='text-gray-300 hover:text-[#7a4f2a] transition'
+            aria-label='Edit course'
+          >
+            <Pencil size={15} />
+          </button>
+          <button
+            onClick={(e) => {
+              e.stopPropagation()
+              onDelete?.()
+            }}
+            className='text-gray-300 hover:text-red-400 transition'
+            aria-label='Delete course'
+          >
+            <Trash2 size={16} />
+          </button>
+        </div>
       </div>
     </div>
   )

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Plus } from 'lucide-react'
 import SearchBar from '../components/SearchBar'
 import CourseCard from '../components/CourseCard'
@@ -9,14 +9,29 @@ import { useDeleteCourse } from '../hooks/courses/useDeleteCourse'
 
 const Courses = () => {
   const [search, setSearch] = useState('')
-  const openCourseModal     = useModalStore((state) => state.openCourseModal)
+  const [courseToEdit, setCourseToEdit] = useState<any | null>(null)
+  const openCourseModal = useModalStore((state) => state.openCourseModal)
 
   const { data: courses = [], isLoading, isError } = useCourses()
-  const { mutate: deleteCourse }                   = useDeleteCourse()
+  const { mutate: deleteCourse } = useDeleteCourse()
+
+  useEffect(() => {
+    document.title = 'Courses | Study Advisor'
+  }, [])
 
   const filtered = courses.filter((c: any) =>
     c.title.toLowerCase().includes(search.toLowerCase())
   )
+
+  const handleOpenCreate = () => {
+    setCourseToEdit(null)
+    openCourseModal()
+  }
+
+  const handleOpenEdit = (course: any) => {
+    setCourseToEdit(course)
+    openCourseModal()
+  }
 
   return (
     <div className='p-4 sm:p-8 max-w-5xl mx-auto flex flex-col gap-6'>
@@ -28,7 +43,7 @@ const Courses = () => {
           <h1 className='text-3xl font-bold text-slate-800'>Courses</h1>
         </div>
         <button
-          onClick={openCourseModal}
+          onClick={handleOpenCreate}
           className='w-11 h-11 rounded-full bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
         >
           <Plus size={20} />
@@ -61,6 +76,7 @@ const Courses = () => {
                   lessons={course.lessons ?? 0}
                   updatedAt={new Date(course.updatedAt).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}
                   tag={course.category}
+                  onEdit={() => handleOpenEdit(course)}
                   onDelete={() => deleteCourse(course._id)}
                 />
               ))
@@ -72,7 +88,10 @@ const Courses = () => {
       </div>
 
       {/* Modal */}
-      <CourseModal />
+      <CourseModal
+        courseToEdit={courseToEdit}
+        onClose={() => setCourseToEdit(null)}
+      />
 
     </div>
   )

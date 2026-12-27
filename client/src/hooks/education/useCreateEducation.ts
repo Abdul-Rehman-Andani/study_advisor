@@ -9,7 +9,7 @@ export const useCreateEducation = () => {
   return useMutation({
     mutationFn: async (educationData: { university: string; program: string; semester: string }) => {
       const token = await getToken();
-      const { data } = await api.post("/api/education/create", educationData, {
+      const { data } = await api.post("/api/education/", educationData, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

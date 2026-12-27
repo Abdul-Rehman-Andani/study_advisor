@@ -58,7 +58,7 @@ const NoteModal = ({ courseId }: NoteModalProps) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder='e.g. Lecture 1 Notes'
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none transition'
           />
         </div>
 
@@ -73,7 +73,7 @@ const NoteModal = ({ courseId }: NoteModalProps) => {
                 className={`flex-1 py-2 rounded-xl text-xs font-bold tracking-wide border transition ${
                   type === t
                     ? 'bg-[#7a4f2a] text-white border-[#7a4f2a]'
-                    : 'bg-white text-gray-400 border-gray-200 hover:border-[#7a4f2a]'
+                    : 'bg-[#fbf8f4] text-gray-500 border-[#e6ddd2] hover:border-[#7a4f2a]'
                 }`}
               >
                 {t}
@@ -85,7 +85,7 @@ const NoteModal = ({ courseId }: NoteModalProps) => {
         {/* File Upload */}
         <div className='flex flex-col gap-1.5'>
           <label className='text-[11px] font-bold tracking-widest text-gray-400 uppercase'>Upload File</label>
-          <label className='w-full bg-gray-100 rounded-xl px-4 py-4 flex flex-col items-center gap-2 cursor-pointer hover:bg-gray-200 transition border-2 border-dashed border-gray-200'>
+          <label className='w-full bg-[#fbf8f4] rounded-xl px-4 py-4 flex flex-col items-center gap-2 cursor-pointer hover:border-[#7a4f2a] transition border-2 border-dashed border-[#e6ddd2]'>
             <Upload size={20} className='text-gray-400' />
             {file ? (
               <p className='text-sm text-[#7a4f2a] font-medium'>{file.name}</p>

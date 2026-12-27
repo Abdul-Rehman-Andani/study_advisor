@@ -12,6 +12,7 @@ import notesRouter from "../src/routes/notes.route";
 import taskRouter from "../src/routes/task.route";
 import educationRouter from "../src/routes/education.route";
 import statsRouter from "../src/routes/stats.route";
+import gradeRouter from "../src/routes/grade.routes";
 
 dotenv.config();
 
@@ -35,6 +36,7 @@ app.use("/api/notes", notesRouter);
 app.use("/api/tasks", taskRouter);
 app.use("/api/education", educationRouter);
 app.use("/api/stats", statsRouter);
+app.use("/api/grades", gradeRouter);
 
 app.all('*splat', (req: Request, res: Response, next: NextFunction) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));

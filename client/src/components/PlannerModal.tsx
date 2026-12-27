@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { X } from 'lucide-react'
 import { useModalStore } from '../store/modalStore'
@@ -56,7 +57,7 @@ const PlannerModal = ({ defaultDate }: { defaultDate?: string }) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder='What is this event?'
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none transition'
           />
         </div>
 
@@ -66,7 +67,7 @@ const PlannerModal = ({ defaultDate }: { defaultDate?: string }) => {
             type='date'
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 outline-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 outline-none transition'
           />
         </div>
 
@@ -77,7 +78,7 @@ const PlannerModal = ({ defaultDate }: { defaultDate?: string }) => {
               type='time'
               value={startTime}
               onChange={(e) => setStartTime(e.target.value)}
-              className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 outline-none'
+              className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 outline-none transition'
             />
           </div>
           <div className='flex flex-col gap-1.5 flex-1'>
@@ -86,7 +87,7 @@ const PlannerModal = ({ defaultDate }: { defaultDate?: string }) => {
               type='time'
               value={endTime}
               onChange={(e) => setEndTime(e.target.value)}
-              className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 outline-none'
+              className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 outline-none transition'
             />
           </div>
         </div>
@@ -98,7 +99,7 @@ const PlannerModal = ({ defaultDate }: { defaultDate?: string }) => {
             onChange={(e) => setDescription(e.target.value)}
             placeholder='Add more details...'
             rows={3}
-            className='w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none resize-none'
+            className='w-full bg-[#fbf8f4] border border-[#e6ddd2] focus:border-[#7a4f2a] rounded-xl px-4 py-3 text-sm text-slate-700 placeholder:text-gray-400 outline-none resize-none transition'
           />
         </div>
 

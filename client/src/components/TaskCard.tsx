@@ -1,4 +1,4 @@
-import { Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 
 interface TaskCardProps {
   id: string
@@ -6,6 +6,7 @@ interface TaskCardProps {
   description?: string
   status: 'TODO' | 'IN-PROGRESS' | 'DONE'
   date: string
+  onEdit?: () => void
   onDelete?: () => void
 }
 
@@ -26,7 +27,7 @@ const pinPositions = [
   'right-10 -top-4',
 ]
 
-const TaskCard = ({ id, title, description, status, date, onDelete }: TaskCardProps) => {
+const TaskCard = ({ id, title, description, status, date, onEdit, onDelete }: TaskCardProps) => {
   const seed = id.charCodeAt(0) + id.charCodeAt(id.length - 1)
 
   const color    = colors[seed % colors.length]
@@ -52,9 +53,22 @@ const TaskCard = ({ id, title, description, status, date, onDelete }: TaskCardPr
 
       <div className='flex items-center justify-between mt-3'>
         <span className='text-sm font-semibold text-slate-700'>{date}</span>
-        <button onClick={onDelete} className='text-slate-600 hover:text-red-500 transition'>
-          <Trash2 size={18} />
-        </button>
+        <div className='flex items-center gap-3'>
+          <button
+            onClick={onEdit}
+            className='text-slate-600 hover:text-[#7a4f2a] transition'
+            aria-label='Edit task'
+          >
+            <Pencil size={17} />
+          </button>
+          <button
+            onClick={onDelete}
+            className='text-slate-600 hover:text-red-500 transition'
+            aria-label='Delete task'
+          >
+            <Trash2 size={18} />
+          </button>
+        </div>
       </div>
 
     </div>

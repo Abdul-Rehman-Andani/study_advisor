@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import PlannerModal from '../components/PlannerModal'
 import { useModalStore } from '../store/modalStore'
@@ -11,6 +11,10 @@ const Planner = () => {
   const [currentDate, setCurrentDate]    = useState(new Date())
   const openPlannerModal                 = useModalStore((state) => state.openPlannerModal)
   const { data: events = [], isLoading } = usePlans()
+
+  useEffect(() => {
+    document.title = 'Planner | Study Advisor'
+  }, [])
 
   const goToPrev  = () => setCurrentDate(prev => { const d = new Date(prev); d.setDate(d.getDate() - 1); return d })
   const goToNext  = () => setCurrentDate(prev => { const d = new Date(prev); d.setDate(d.getDate() + 1); return d })
@@ -38,7 +42,7 @@ const Planner = () => {
         </div>
         <button
           onClick={openPlannerModal}
-          className='w-11 h-11 rounded-2xl bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
+          className='w-11 h-11 rounded-full bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
         >
           <Plus size={20} />
         </button>

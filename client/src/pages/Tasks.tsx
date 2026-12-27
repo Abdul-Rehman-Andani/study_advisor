@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Plus } from 'lucide-react'
 import SearchBar from '../components/SearchBar'
 import TaskCard from '../components/TaskCard'
@@ -9,14 +9,29 @@ import { useDeleteTask } from '../hooks/tasks/useDeleteTask'
 
 const Tasks = () => {
   const [search, setSearch] = useState('')
-  const openTaskModal       = useModalStore((state) => state.openTaskModal)
+  const [taskToEdit, setTaskToEdit] = useState<any | null>(null)
+  const openTaskModal = useModalStore((state) => state.openTaskModal)
 
   const { data: tasks = [], isLoading, isError } = useTasks()
-  const { mutate: deleteTask }                   = useDeleteTask()
+  const { mutate: deleteTask } = useDeleteTask()
+
+  useEffect(() => {
+    document.title = 'Sticky Notes | Study Advisor'
+  }, [])
 
   const filtered = tasks.filter((t: any) =>
     t.title.toLowerCase().includes(search.toLowerCase())
   )
+
+  const handleOpenCreate = () => {
+    setTaskToEdit(null)
+    openTaskModal()
+  }
+
+  const handleOpenEdit = (task: any) => {
+    setTaskToEdit(task)
+    openTaskModal()
+  }
 
   return (
     <div className='p-4 sm:p-8 max-w-5xl mx-auto flex flex-col gap-6'>
@@ -28,8 +43,8 @@ const Tasks = () => {
           <h1 className='text-3xl font-bold text-slate-800'>Sticky Notes</h1>
         </div>
         <button
-          onClick={openTaskModal}
-          className='w-11 h-11 rounded-2xl bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
+          onClick={handleOpenCreate}
+          className='w-11 h-11 rounded-full bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
         >
           <Plus size={20} />
         </button>
@@ -58,6 +73,7 @@ const Tasks = () => {
                 description={task.description}
                 status={task.status}
                 date={new Date(task.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                onEdit={() => handleOpenEdit(task)}
                 onDelete={() => deleteTask(task._id)}
               />
             ))}
@@ -68,7 +84,10 @@ const Tasks = () => {
       )}
 
       {/* Modal */}
-      <TaskModal />
+      <TaskModal
+        taskToEdit={taskToEdit}
+        onClose={() => setTaskToEdit(null)}
+      />
 
     </div>
   )

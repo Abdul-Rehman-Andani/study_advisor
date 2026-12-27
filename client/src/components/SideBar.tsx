@@ -32,6 +32,7 @@ const SideBar = () => {
         <NavItem to='/planner' label='Planner'     />
         <NavItem to='/courses' label='Courses'     />
         <NavItem to='/tasks'   label='Tasks'       />
+        <NavItem to='/grades'  label='Grades'      />
         <NavItem to='/profile' label='Profile'     />
       </nav>
 

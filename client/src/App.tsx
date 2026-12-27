@@ -8,6 +8,7 @@ import Planner from './pages/Planner'
 import Courses from './pages/Courses'
 import CourseDetail from './pages/CourseDetail'
 import Tasks from './pages/Tasks'
+import Grades from './pages/Grades'
 import Profile from './pages/Profile'
 import SignInPage from './pages/Signin'
 
@@ -55,6 +56,7 @@ const App = () => {
                       <Route path='/courses'         element={<Courses />}      />
                       <Route path='/courses/:name'   element={<CourseDetail />} />
                       <Route path='/tasks'           element={<Tasks />}        />
+                      <Route path='/grades'          element={<Grades />}       />
                       <Route path='/profile'         element={<Profile />}      />
                     </Routes>
                   </main>

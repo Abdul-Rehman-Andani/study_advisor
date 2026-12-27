@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { GraduationCap, BookOpen, Calendar, Pencil } from 'lucide-react'
 import { useUser } from '@clerk/clerk-react'
 import { useModalStore } from '../store/modalStore'
@@ -9,6 +10,10 @@ const Profile = () => {
   const { user }         = useUser()
   const openProfileModal = useModalStore((state) => state.openProfileModal)
   const { data: education, isLoading } = useEducation()
+
+  useEffect(() => {
+    document.title = 'Profile | Study Advisor'
+  }, [])
 
   return (
     <div className='p-4 sm:p-8 max-w-2xl mx-auto flex flex-col gap-8'>

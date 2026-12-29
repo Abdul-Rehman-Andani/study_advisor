@@ -39,7 +39,7 @@ const CourseDetail = () => {
         </div>
         <button
           onClick={openNoteModal}
-          className='w-11 h-11 rounded-2xl bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
+          className='w-11 h-11 rounded-full bg-[#7a4f2a] flex items-center justify-center text-white hover:bg-[#6a3f1a] transition flex-shrink-0'
         >
           <Plus size={20} />
         </button>

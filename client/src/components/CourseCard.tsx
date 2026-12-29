@@ -31,7 +31,6 @@ const CourseCard = ({ id, title, lessons, updatedAt, tag, onEdit, onDelete }: Co
       <div className='flex items-end justify-between'>
         <div>
           <h3 className='font-semibold text-slate-800 text-sm mb-1'>{title}</h3>
-          <p className='text-xs text-gray-400'>{lessons} Lessons · Updated {updatedAt}</p>
         </div>
 
         <div className='flex items-center gap-2'>

@@ -1,6 +1,7 @@
 import { Menu, Brain, LogOut } from 'lucide-react'
 import { useUIStore } from '../store/uiStore'
 import { useClerk } from '@clerk/clerk-react'
+import { Link } from 'react-router-dom'
 
 const Navbar = () => {
   const toggleSidebar = useUIStore((state) => state.toggleSidebar)
@@ -17,10 +18,13 @@ const Navbar = () => {
           <Menu size={20} />
         </button>
 
+        <Link to='/'>
         <div className='flex items-center gap-2 text-[#7a4f2a] font-semibold text-base'>
+         
           <Brain size={20} />
-          Study Advisor
+          Study Buddy
         </div>
+        </Link>
       </div>
 
       <button
